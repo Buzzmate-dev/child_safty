@@ -1,0 +1,384 @@
+from pathlib import Path
+
+html = """<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BuzzMate Child Safety Standards</title>
+  <meta name="description" content="BuzzMate Child Safety Standards against child sexual abuse and exploitation (CSAE) and child sexual abuse material (CSAM)." />
+  <style>
+    :root {
+      --yellow: #ffd42c;
+      --dark: #171717;
+      --text: #2b2b2b;
+      --muted: #666;
+      --card: #ffffff;
+      --bg: #f7f7f4;
+      --border: #e8e2c5;
+      --danger: #b42318;
+      --success: #087443;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    .topbar {
+      background: var(--dark);
+      color: #fff;
+      padding: 16px 24px;
+      border-bottom: 5px solid var(--yellow);
+    }
+
+    .topbar-inner {
+      max-width: 1100px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 22px;
+      letter-spacing: 0.2px;
+    }
+
+    .logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--yellow);
+      display: grid;
+      place-items: center;
+      color: var(--dark);
+      font-weight: 900;
+      box-shadow: 0 8px 20px rgba(255, 212, 44, 0.25);
+    }
+
+    .badge {
+      background: rgba(255, 212, 44, 0.14);
+      color: var(--yellow);
+      border: 1px solid rgba(255, 212, 44, 0.45);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .hero {
+      max-width: 1100px;
+      margin: 34px auto 20px;
+      padding: 0 24px;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, #fff8cc, #ffffff);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 34px;
+      box-shadow: 0 18px 50px rgba(0,0,0,0.08);
+    }
+
+    h1 {
+      color: var(--dark);
+      font-size: clamp(30px, 5vw, 52px);
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+
+    .subtitle {
+      max-width: 900px;
+      color: #3f3f3f;
+      font-size: 18px;
+    }
+
+    .last-updated {
+      display: inline-block;
+      margin-top: 20px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 14px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: auto;
+      padding: 0 24px 42px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 24px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid #ececec;
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 10px 35px rgba(0,0,0,0.055);
+    }
+
+    .card.full {
+      grid-column: 1 / -1;
+    }
+
+    h2 {
+      color: var(--dark);
+      font-size: 24px;
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+
+    h3 {
+      color: var(--dark);
+      font-size: 18px;
+      margin: 18px 0 8px;
+    }
+
+    p {
+      margin-bottom: 12px;
+    }
+
+    ul {
+      margin: 10px 0 0 22px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    .prohibited {
+      border-left: 5px solid var(--danger);
+    }
+
+    .report {
+      border-left: 5px solid var(--success);
+    }
+
+    .contact-box {
+      background: #fffbea;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      margin-top: 12px;
+    }
+
+    a {
+      color: #075dbb;
+      font-weight: 700;
+      word-break: break-word;
+    }
+
+    .steps {
+      counter-reset: step;
+      list-style: none;
+      margin-left: 0;
+    }
+
+    .steps li {
+      counter-increment: step;
+      position: relative;
+      padding-left: 46px;
+      margin-bottom: 14px;
+    }
+
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: var(--yellow);
+      color: var(--dark);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+    }
+
+    footer {
+      background: var(--dark);
+      color: #fff;
+      padding: 24px;
+      text-align: center;
+      border-top: 5px solid var(--yellow);
+    }
+
+    footer p {
+      margin: 0;
+      color: #f2f2f2;
+      font-size: 14px;
+    }
+
+    @media (max-width: 760px) {
+      .hero-card {
+        padding: 24px;
+        border-radius: 22px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .card {
+        padding: 20px;
+      }
+
+      .topbar-inner {
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="logo">BM</div>
+        <span>BuzzMate - Chat & Travel</span>
+      </div>
+      <div class="badge">Child Safety Standards</div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-card">
+      <h1>BuzzMate Child Safety Standards</h1>
+      <p class="subtitle">
+        BuzzMate is committed to providing a safer social and communication experience. We have zero tolerance for child sexual abuse and exploitation (CSAE), child sexual abuse material (CSAM), grooming, or any behavior that harms or endangers children.
+      </p>
+      <span class="last-updated">Last updated: July 2026</span>
+    </div>
+  </section>
+
+  <main>
+    <section class="grid">
+      <article class="card full prohibited">
+        <h2>Zero Tolerance Policy</h2>
+        <p>
+          BuzzMate strictly prohibits any content, profile, message, image, video, audio, live interaction, screen share, or behavior that involves child sexual abuse and exploitation, child sexual abuse material, grooming, sexualization of minors, exploitation of minors, or attempts to contact minors for harmful purposes.
+        </p>
+        <p>
+          Any account found violating these standards may face immediate content removal, account suspension, permanent ban, and reporting to relevant authorities where required by applicable law.
+        </p>
+      </article>
+
+      <article class="card">
+        <h2>Prohibited Content and Conduct</h2>
+        <ul>
+          <li>Uploading, sharing, requesting, selling, or promoting CSAM or sexual content involving minors.</li>
+          <li>Grooming, coercion, blackmail, sextortion, or attempts to exploit children.</li>
+          <li>Sexualized comments, images, videos, messages, or profiles involving minors.</li>
+          <li>Encouraging or facilitating child abuse, trafficking, or exploitation.</li>
+          <li>Using BuzzMate features such as chat, media sharing, profile content, or screen sharing for child safety violations.</li>
+        </ul>
+      </article>
+
+      <article class="card report">
+        <h2>In-App Reporting</h2>
+        <p>
+          BuzzMate provides an in-app report option that allows users to report another user, profile, chat, image, video, message, or unsafe behavior.
+        </p>
+        <p>
+          Users can also attach photo or video proof while submitting a report. This helps our team review safety concerns and take appropriate action.
+        </p>
+      </article>
+
+      <article class="card full">
+        <h2>How Users Can Report a Child Safety Concern</h2>
+        <ol class="steps">
+          <li>Open the reported user's profile, chat, or relevant content inside BuzzMate.</li>
+          <li>Tap the report option available in the app.</li>
+          <li>Select or describe the safety concern, including child safety concerns where applicable.</li>
+          <li>Attach photo or video proof if available.</li>
+          <li>Submit the report for review.</li>
+        </ol>
+      </article>
+
+      <article class="card">
+        <h2>Review and Enforcement</h2>
+        <p>
+          Reports involving child safety are treated seriously. BuzzMate may review reported accounts, messages, images, videos, and attached proof to determine whether a violation has occurred.
+        </p>
+        <p>
+          Depending on the severity of the issue, BuzzMate may remove content, restrict features, suspend accounts, permanently ban users, or take other safety actions.
+        </p>
+      </article>
+
+      <article class="card">
+        <h2>CSAM Handling</h2>
+        <p>
+          BuzzMate does not allow CSAM in any form. If BuzzMate becomes aware of CSAM or child exploitation content, we will take appropriate action in accordance with our standards and applicable laws.
+        </p>
+        <p>
+          Confirmed or serious child safety matters may be reported to relevant regional or national authorities where required by law.
+        </p>
+      </article>
+
+      <article class="card">
+        <h2>User Responsibilities</h2>
+        <ul>
+          <li>Do not upload, request, share, or promote harmful or illegal content.</li>
+          <li>Do not harass, exploit, threaten, blackmail, groom, or abuse any user.</li>
+          <li>Report suspected child safety concerns immediately using the in-app report feature.</li>
+          <li>Provide accurate information and proof when submitting a report.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>Our Safety Commitment</h2>
+        <p>
+          BuzzMate aims to keep the platform safe by enforcing community safety rules, reviewing user reports, taking action against abusive accounts, and improving safety features over time.
+        </p>
+        <p>
+          We may update these standards when required to improve user safety or comply with applicable laws and platform requirements.
+        </p>
+      </article>
+
+      <article class="card full">
+        <h2>Child Safety Contact</h2>
+        <p>
+          For child safety concerns, compliance communication, or official safety notices, please contact our designated child safety point of contact.
+        </p>
+        <div class="contact-box">
+          <strong>Email:</strong>
+          <a href="mailto:zaroopankajbm@gmail.com">zaroopankajbm@gmail.com</a>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 BuzzMate - Chat & Travel. All rights reserved.</p>
+  </footer>
+</body>
+</html>
+"""
+
+path = Path("/mnt/data/buzzmate-child-safety-standards.html")
+path.write_text(html, encoding="utf-8")
+print(f"Created: {path}")
